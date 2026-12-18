@@ -8,6 +8,9 @@ import {XMLValidator} from 'fast-xml-parser'
 
 const read = path => JSON.parse(fs.readFileSync('profile/'+path))
 const cfg = read('config.json')
+for(const row of cfg.about){
+  if(row[0]==='iletişim') row.splice(1,2,cfg.links.Email.replace(/^mailto:/i,''),'')
+}
 const range = (n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const sample = !fs.existsSync('profile/data/github.json')
 const data = sample ? {
