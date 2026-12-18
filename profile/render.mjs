@@ -164,12 +164,29 @@ g[transform]{transform-box:view-box;transform-origin:0 0}
 
  let about=rect(2,2,1276,62,violet[0],20)+range(3,i=>rect(33+i*27,25,14,14,violet[i+2],7))+txt(640,41,'abdulkadir  ~  bash',21,muted,'middle')
  const type=(s,n,t)=>`<g style="animation:typing 12s steps(${n},end) ${t-12000}ms infinite">${s}</g>`
- cfg.about.forEach(([msg,date],i)=>{
-   const y=118+i*57,cmd=['hedef','okul','proje','geçmiş'][i]
-   about+=txt(34,y,'$',24,accent)+type(txt(66,y,cmd,23,accent),cmd.length,i*720)+type(txt(245,y,msg,22),msg.length,i*720+470)+txt(1244,y,date,19,muted,'end')
+ const period=cfg.projects.length*5
+ const step=100/cfg.projects.length
+ about+=`<style>@keyframes projectLine{
+   0%{opacity:1;clip-path:inset(0 100% 0 0)}
+   ${step*.17}%,${step*.94}%{opacity:1;clip-path:inset(0)}
+   ${step}%,100%{opacity:0;clip-path:inset(0)}
+ }</style>`
+ cfg.about.forEach(([cmd,msg,label],i)=>{
+   const y=118+i*57
+   about+=txt(34,y,'$',24,accent)+txt(66,y,cmd,23,accent)
+   if(cmd==='proje'){
+     cfg.projects.forEach(([name,description],j)=>{
+       const summary=cfg.highlights[name]||description
+       const size=Math.min(22,1510/(name.length+summary.length+3))
+       const content=txt(245,y,name,size,accent)+txt(245+name.length*size*.605,y,' — '+summary,size)+txt(1244,y,`${j+1}/${cfg.projects.length}`,19,muted,'end')
+       about+=`<g style="opacity:${j===0?1:0};animation:projectLine ${period}s steps(65,end) ${j*5-period}s infinite">${content}</g>`
+     })
+   }else{
+     about+=type(txt(245,y,msg,22),msg.length,i*370)+txt(1244,y,label,19,muted,'end')
+   }
  })
  about+=txt(34,346,'$',24,accent)+`<g style="animation:window 1.1s steps(1) infinite">${rect(65,326,12,24,accent,1)}</g>`
- await card('about',1280,380,about,cfg.about.map(a=>a[0]).join('. '))
+ await card('about',1280,380,about,cfg.about.map(([cmd,msg])=>cmd==='proje'?'Projeler: '+cfg.projects.map(p=>p[0]).join(', ')+'.':msg).join(' '))
  let toolkit=title('03','Teknolojiler')
  const groups=[['Ağ ve güvenlik',0,1,2,3],['Sunucu tarafı',4,5,6,7],['Veri ve araçlar',8,9,10,15],['Ön yüz',11,12,13,14]]
  groups.forEach(([label,...ids],j)=>{
@@ -324,7 +341,11 @@ for(const c of cards){
 function layout(theme){
  return rows.map(row=>'<p align="center">\n'+row.map(({id,alt,url,width})=>{
    const src=out+id+'-'
-   const img=`<img width="${width}%" src="${src}${theme||'light'}.svg" alt="${esc(alt)}">`
+   const project=id.startsWith('project-')?cfg.projects[Number(id.slice(8))]:null
+   const hint=project?project[0]+' · '+project.slice(2).join(' / ')+' — Depoyu aç':({
+     header:'Kişisel sitemi aç',portfolio:'Portföyümü incele',github:'GitHub profilimi aç',linkedin:'LinkedIn profilimi aç',email:'Bana e-posta gönder',stack:cfg.stack.join(' · '),footer:'Kişisel sitemi aç'
+   })[id]
+   const img=`<img width="${width}%" src="${src}${theme||'light'}.svg" alt="${esc(alt)}"${hint&&!theme?` title="${esc(hint)}"`:''}>`
    if(theme&&id==="stack")return `<object type="image/svg+xml" data="${src}${theme}.svg" aria-label="Teknolojiler">${img}</object>`
    if(theme&&url)return `<a data-size="${width}" style="flex-basis: auto;width:var(--w,${width}%)" href="${esc(url)}">${img}</a>`
    const tag=theme?img:`<picture><source media="(prefers-color-scheme: dark)" srcset="${src}dark.svg">${img}</picture>`

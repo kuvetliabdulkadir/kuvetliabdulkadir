@@ -6,20 +6,22 @@
   "location": "Bursa, Türkiye",
   "about": [
     [
+      "hedef",
       "CCNA sınavına hazırlanıyorum. Sıradaki hedefim CCNP.",
       "Şimdi"
     ],
     [
+      "okul",
       "Bursa Uludağ Üniversitesinde YBS okuyorum.",
       "Eğitim"
     ],
     [
-      "MevzuatAgent ile mevzuat değişikliklerini izlemeye başladım.",
-      "Eki 2026"
+      "proje"
     ],
     [
-      "GitHub’a katıldım.",
-      "Oca 2023"
+      "odak",
+      "Ağ trafiğini analiz edip güvenli web uygulamaları geliştiriyorum.",
+      ""
     ]
   ],
   "stack": [
@@ -76,5 +78,11 @@
     "LinkedIn": "https://www.linkedin.com/in/kuvetliabdulkadir/",
     "Email": "mailto:abdulkadirkuvetli@gmail.com"
   },
-  "pages": "https://kuvetliabdulkadir.github.io/kuvetliabdulkadir/"
+  "pages": "https://kuvetliabdulkadir.github.io/kuvetliabdulkadir/",
+  "highlights": {
+    "anket-sistemi": "Anketleri planlıyor, yanıtları raporluyorum.",
+    "url-filter-ai": "Web içeriklerini yapay zekâyla sınıflandırıyorum.",
+    "MevzuatAgent": "Değişen maddeleri eski hâlleriyle karşılaştırıyorum.",
+    "Python-Data-Science": "Ağ trafiğindeki anomalileri XGBoost ile buluyorum."
+  }
 }
