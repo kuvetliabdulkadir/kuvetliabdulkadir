@@ -1,0 +1,79 @@
+{
+  "username": "kuvetliabdulkadir",
+  "branch": "projeler",
+  "name": "Abdulkadir Kuvetli",
+  "role": "Network Security & Full-Stack Development",
+  "location": "Bursa, Türkiye",
+  "about": [
+    [
+      "Studying for the CCNA, with the CCNP as my next goal",
+      "Now"
+    ],
+    [
+      "Studying Management Information Systems at Bursa Uludag University",
+      "Ongoing"
+    ],
+    [
+      "Started MevzuatAgent to track changes in Turkish legislation",
+      "Oct 2026"
+    ],
+    [
+      "Joined GitHub",
+      "Jan 2023"
+    ]
+  ],
+  "stack": [
+    "Cisco",
+    "Linux",
+    "Wireshark",
+    "Nmap",
+    "Python",
+    "FastAPI",
+    "C#",
+    ".NET",
+    "PostgreSQL",
+    "SQL Server",
+    "MySQL",
+    "React",
+    "TypeScript",
+    "Vite",
+    "HTML5",
+    "Git"
+  ],
+  "projects": [
+    [
+      "anket-sistemi",
+      "Schedules surveys, collects responses and generates reports.",
+      "TypeScript",
+      "NestJS",
+      "PostgreSQL"
+    ],
+    [
+      "url-filter-ai",
+      "Classifies web content and recommends whether to allow, warn or block.",
+      "HTML",
+      "AI",
+      "Web security"
+    ],
+    [
+      "MevzuatAgent",
+      "Tracks Turkish legislation and compares revisions article by article.",
+      "Python",
+      "Automation",
+      "Legal tech"
+    ],
+    [
+      "Python-Data-Science",
+      "Detects unusual network traffic with XGBoost and Wireshark data.",
+      "Jupyter Notebook",
+      "Python",
+      "XGBoost"
+    ]
+  ],
+  "links": {
+    "Portfolio": "https://kuvetliabdulkadir.com",
+    "GitHub": "https://github.com/kuvetliabdulkadir",
+    "LinkedIn": "https://www.linkedin.com/in/kuvetliabdulkadir/",
+    "Email": "mailto:abdulkadirkuvetli@gmail.com"
+  }
+}
