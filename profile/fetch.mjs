@@ -12,15 +12,16 @@ const query = `query($login:String!, $cursor:String) {
       totalCommitContributions totalPullRequestContributions totalIssueContributions
       contributionCalendar { weeks { contributionDays { date contributionCount } } }
     }
-    repositories(first:100,after:$cursor,privacy:PUBLIC,ownerAffiliations:OWNER,isFork:false) {
+    repositories(first:100,after:$cursor,privacy:PUBLIC,ownerAffiliations:OWNER) {
       pageInfo { endCursor hasNextPage }
-      nodes { stargazerCount languages(first:100,orderBy:{field:SIZE,direction:DESC}) {
+      nodes { name description pushedAt isFork primaryLanguage { name }
+        stargazerCount languages(first:100,orderBy:{field:SIZE,direction:DESC}) {
         edges { size node { name color } }
       } }
     }
   }
 }`
-const repos = []
+const owned = []
 let cursor, user
 do {
   const r = await fetch('https://api.github.com/graphql', {
@@ -31,10 +32,11 @@ do {
   const result = await r.json()
   if (result.errors) throw Error(result.errors.map(e=>e.message).join(', '))
   user = result.data.user
-  repos.push(...user.repositories.nodes)
+  owned.push(...user.repositories.nodes)
   const page = user.repositories.pageInfo
   cursor = page.hasNextPage ? page.endCursor : null
 } while (cursor)
+const repos = owned.filter(r=>!r.isFork)
 const c = user.contributionsCollection
 const languages = {}
 for (const repo of repos) for (const {size,node} of repo.languages.edges) {
@@ -43,6 +45,10 @@ for (const repo of repos) for (const {size,node} of repo.languages.edges) {
 }
 const data = {
   username, followers:user.followers.totalCount,
+  projects:owned.filter(r=>r.name.toLowerCase()!==username.toLowerCase())
+    .map(({name,description,primaryLanguage,pushedAt})=>({
+      name,description,language:primaryLanguage?.name,pushedAt
+    })),
   stats:[c.totalCommitContributions,c.totalPullRequestContributions,c.totalIssueContributions,
     repos.reduce((n,r)=>n+r.stargazerCount,0),repos.length],
   languages,

@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import {createHash} from 'node:crypto'
 
 import sharp from 'sharp'
 import * as icons from 'simple-icons'
@@ -16,6 +17,18 @@ const data = sample ? {
 } : read('data/github.json')
 if(!sample && data.username!==cfg.username) throw Error('Refresh GitHub data for this username')
 const {days,stats}=data
+// One shuffled order per UTC day, shared by both themes and both publications.
+const seed=new Date().toISOString().slice(0,10)
+const orderKey=name=>createHash('sha256').update(seed+':'+name).digest('hex')
+const rotation=(data.projects??cfg.projects.map(([name,description])=>({name,description})))
+  .map(({name,description,language,pushedAt})=>{
+    const activity=pushedAt?'Son güncelleme: '+new Date(pushedAt).toLocaleDateString('tr-TR',{timeZone:'UTC'}):''
+    const details=[language,activity].filter(Boolean).join(' · ')
+    const text=cfg.highlights[name]||description?.replace(/\s+/g,' ').trim()||details||'Açık kaynak deposu'
+    const limit=Math.max(0,75-name.length)
+    const summary=limit<12?'':Array.from(text).length>limit?Array.from(text).slice(0,limit-1).join('')+'…':text
+    return {name,summary,key:orderKey(name)}
+  }).sort((a,b)=>a.key.localeCompare(b.key))
 let run=[],best=[]
 days.forEach((d,i)=>{
   if(d[1]) run.push(i)
@@ -164,8 +177,8 @@ g[transform]{transform-box:view-box;transform-origin:0 0}
 
  let about=rect(2,2,1276,62,violet[0],20)+range(3,i=>rect(33+i*27,25,14,14,violet[i+2],7))+txt(640,41,'abdulkadir  ~  bash',21,muted,'middle')
  const type=(s,n,t)=>`<g style="animation:typing 12s steps(${n},end) ${t-12000}ms infinite">${s}</g>`
- const period=cfg.projects.length*5
- const step=100/cfg.projects.length
+ const period=Math.max(1,rotation.length)*5
+ const step=500/period
  about+=`<style>@keyframes projectLine{
    0%{opacity:1;clip-path:inset(0 100% 0 0)}
    ${step*.17}%,${step*.94}%{opacity:1;clip-path:inset(0)}
@@ -175,10 +188,10 @@ g[transform]{transform-box:view-box;transform-origin:0 0}
    const y=118+i*57
    about+=txt(34,y,'$',24,accent)+txt(66,y,cmd,23,accent)
    if(cmd==='proje'){
-     cfg.projects.forEach(([name,description],j)=>{
-       const summary=cfg.highlights[name]||description
-       const size=Math.min(22,1510/(name.length+summary.length+3))
-       const content=txt(245,y,name,size,accent)+txt(245+name.length*size*.605,y,' — '+summary,size)+txt(1244,y,`${j+1}/${cfg.projects.length}`,19,muted,'end')
+     if(!rotation.length) about+=txt(245,y,'Henüz herkese açık proje yok.',22,muted)
+     rotation.forEach(({name,summary},j)=>{
+       const size=Math.min(22,1480/(name.length+summary.length+3))
+       const content=txt(245,y,name,size,accent)+(summary?txt(245+name.length*size*.605,y,' — '+summary,size):'')+txt(1244,y,`${j+1}/${rotation.length}`,19,muted,'end')
        about+=`<g style="opacity:${j===0?1:0};animation:projectLine ${period}s steps(65,end) ${j*5-period}s infinite">${content}</g>`
      })
    }else{
@@ -186,7 +199,7 @@ g[transform]{transform-box:view-box;transform-origin:0 0}
    }
  })
  about+=txt(34,346,'$',24,accent)+`<g style="animation:window 1.1s steps(1) infinite">${rect(65,326,12,24,accent,1)}</g>`
- await card('about',1280,380,about,cfg.about.map(([cmd,msg])=>cmd==='proje'?'Projeler: '+cfg.projects.map(p=>p[0]).join(', ')+'.':msg).join(' '))
+ await card('about',1280,380,about,cfg.about.map(([cmd,msg])=>cmd==='proje'?`${rotation.length} herkese açık proje, 5 saniyede bir değişir.`:msg).join(' '))
  let toolkit=title('03','Teknolojiler')
  const groups=[['Ağ ve güvenlik',0,1,2,3],['Sunucu tarafı',4,5,6,7],['Veri ve araçlar',8,9,10,15],['Ön yüz',11,12,13,14]]
  groups.forEach(([label,...ids],j)=>{
