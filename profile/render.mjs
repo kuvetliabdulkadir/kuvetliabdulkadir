@@ -21,10 +21,9 @@ const {days,stats}=data
 const seed=new Date().toISOString().slice(0,10)
 const orderKey=name=>createHash('sha256').update(seed+':'+name).digest('hex')
 const rotation=(data.projects??cfg.projects.map(([name,description])=>({name,description})))
-  .map(({name,description,language,pushedAt})=>{
-    const activity=pushedAt?'Son güncelleme: '+new Date(pushedAt).toLocaleDateString('tr-TR',{timeZone:'UTC'}):''
-    const details=[language,activity].filter(Boolean).join(' · ')
-    const text=cfg.highlights[name]||description?.replace(/\s+/g,' ').trim()||details||'Açık kaynak deposu'
+  .map(({name,description,language,isEmpty})=>{
+    const fallback=isEmpty?'Henüz dosya eklenmedi.':language?'Ana dil: '+language:''
+    const text=cfg.highlights[name]||description?.replace(/\s+/g,' ').trim()||fallback
     const limit=Math.max(0,75-name.length)
     const summary=limit<12?'':Array.from(text).length>limit?Array.from(text).slice(0,limit-1).join('')+'…':text
     return {name,summary,key:orderKey(name)}

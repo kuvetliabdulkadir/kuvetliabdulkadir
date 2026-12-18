@@ -80,9 +80,19 @@
   },
   "pages": "https://kuvetliabdulkadir.github.io/kuvetliabdulkadir/",
   "highlights": {
-    "anket-sistemi": "Anketleri planlıyor, yanıtları raporluyorum.",
-    "url-filter-ai": "Web içeriklerini yapay zekâyla sınıflandırıyorum.",
-    "MevzuatAgent": "Değişen maddeleri eski hâlleriyle karşılaştırıyorum.",
-    "Python-Data-Science": "Ağ trafiğindeki anomalileri XGBoost ile buluyorum."
+    "anket-sistemi": "Anket gönderimini planlar ve yanıtları raporlar.",
+    "BoyaUstasiWeb": "Boya işleri için müşteri taleplerini ve teklifleri yönetir.",
+    "InancTemizlikWeb": "Temizlik hizmetleri ve randevular için yönetim paneli.",
+    "MevzuatAgent": "Mevzuat değişikliklerini madde madde karşılaştırır.",
+    "mob-lapp": "Günlük planı üç görevle sınırlar, kalanları arşivler.",
+    "mobilUygulama": "Kişisel kitaplığını telefondan yönetmeni sağlar.",
+    "OtelOtomasyon": "Oda, rezervasyon, müşteri ve fatura takibini birleştirir.",
+    "PentReport": "Güvenlik taraması bulgularını PDF raporuna dönüştürür.",
+    "Python-Data-Science": "XGBoost ile ağ trafiğindeki anomalileri tespit eder.",
+    "Python_Alistirmalar": "Öklid uzaklığıyla en yakın iki noktayı bulur.",
+    "QR_Test": "Cihaz bilgisini iletir ve EICAR test dosyasına yönlendirir.",
+    "RunsomHunter": "Şifre çözme temalı 2B siber güvenlik bulmaca oyunu.",
+    "Unity_Haftalik_Projeler": "Unity’de hareket, çarpışma ve can sistemi örnekleri.",
+    "url-filter-ai": "Web içeriğini sınıflandırıp filtreleme kararı verir."
   }
 }

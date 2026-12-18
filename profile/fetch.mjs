@@ -14,7 +14,7 @@ const query = `query($login:String!, $cursor:String) {
     }
     repositories(first:100,after:$cursor,privacy:PUBLIC,ownerAffiliations:OWNER) {
       pageInfo { endCursor hasNextPage }
-      nodes { name description pushedAt isFork primaryLanguage { name }
+      nodes { name description isEmpty isFork primaryLanguage { name }
         stargazerCount languages(first:100,orderBy:{field:SIZE,direction:DESC}) {
         edges { size node { name color } }
       } }
@@ -46,8 +46,8 @@ for (const repo of repos) for (const {size,node} of repo.languages.edges) {
 const data = {
   username, followers:user.followers.totalCount,
   projects:owned.filter(r=>r.name.toLowerCase()!==username.toLowerCase())
-    .map(({name,description,primaryLanguage,pushedAt})=>({
-      name,description,language:primaryLanguage?.name,pushedAt
+    .map(({name,description,primaryLanguage,isEmpty})=>({
+      name,description,language:primaryLanguage?.name,isEmpty
     })),
   stats:[c.totalCommitContributions,c.totalPullRequestContributions,c.totalIssueContributions,
     repos.reduce((n,r)=>n+r.stargazerCount,0),repos.length],
