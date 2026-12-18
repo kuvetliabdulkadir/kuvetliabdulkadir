@@ -34,12 +34,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img width="49%" src="profile/cards/stats-light.svg" alt="Commit 1272, PR 1, Konu 0, Yıldız 1, Depo 15"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img width="49%" src="profile/cards/stats-light.svg" alt="Commit 1265, PR 1, Konu 0, Yıldız 1, Depo 15"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img width="49%" src="profile/cards/languages-light.svg" alt="TypeScript %58, Python %14, HTML %7, Jupyter Notebook %6, C# %6, Diğer %9"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img width="100%" src="profile/cards/streak-light.svg" alt="1282 katkı, güncel seri 4 gün, en uzun seri 11 gün"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img width="100%" src="profile/cards/streak-light.svg" alt="1275 katkı, güncel seri 3 gün, en uzun seri 11 gün"></picture>
 </p>
 
 <p align="center">
