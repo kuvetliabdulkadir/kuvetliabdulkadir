@@ -2,24 +2,24 @@
   "username": "kuvetliabdulkadir",
   "branch": "projeler",
   "name": "Abdulkadir Kuvetli",
-  "role": "Network Security & Full-Stack Development",
+  "role": "Ağ güvenliği ve full-stack web geliştirme",
   "location": "Bursa, Türkiye",
   "about": [
     [
-      "Studying for the CCNA, with the CCNP as my next goal",
-      "Now"
+      "CCNA sınavına hazırlanıyorum. Sıradaki hedefim CCNP.",
+      "Şimdi"
     ],
     [
-      "Studying Management Information Systems at Bursa Uludag University",
-      "Ongoing"
+      "Bursa Uludağ Üniversitesinde YBS okuyorum.",
+      "Eğitim"
     ],
     [
-      "Started MevzuatAgent to track changes in Turkish legislation",
-      "Oct 2026"
+      "MevzuatAgent ile mevzuat değişikliklerini izlemeye başladım.",
+      "Eki 2026"
     ],
     [
-      "Joined GitHub",
-      "Jan 2023"
+      "GitHub’a katıldım.",
+      "Oca 2023"
     ]
   ],
   "stack": [
@@ -43,28 +43,28 @@
   "projects": [
     [
       "anket-sistemi",
-      "Schedules surveys, collects responses and generates reports.",
+      "Anket gönderimini planlar, yanıtları toplar ve raporlar.",
       "TypeScript",
       "NestJS",
       "PostgreSQL"
     ],
     [
       "url-filter-ai",
-      "Classifies web content and recommends whether to allow, warn or block.",
+      "Web içeriğini sınıflandırıp izin, uyarı veya engelleme önerir.",
       "HTML",
-      "AI",
-      "Web security"
+      "Yapay zekâ",
+      "Güvenlik"
     ],
     [
       "MevzuatAgent",
-      "Tracks Turkish legislation and compares revisions article by article.",
+      "Mevzuat değişikliklerini madde madde karşılaştırır.",
       "Python",
-      "Automation",
-      "Legal tech"
+      "Otomasyon",
+      "Hukuk"
     ],
     [
       "Python-Data-Science",
-      "Detects unusual network traffic with XGBoost and Wireshark data.",
+      "Wireshark verileriyle ağ trafiğindeki anomalileri tespit eder.",
       "Jupyter Notebook",
       "Python",
       "XGBoost"
@@ -75,5 +75,6 @@
     "GitHub": "https://github.com/kuvetliabdulkadir",
     "LinkedIn": "https://www.linkedin.com/in/kuvetliabdulkadir/",
     "Email": "mailto:abdulkadirkuvetli@gmail.com"
-  }
+  },
+  "pages": "https://kuvetliabdulkadir.github.io/kuvetliabdulkadir/"
 }

@@ -11,7 +11,7 @@ const range = (n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const sample = !fs.existsSync('profile/data/github.json')
 const data = sample ? {
   stats:[240,18,9,32,12], followers:10,
-  languages:Object.fromEntries(['Python','TypeScript','HTML','C#','CSS','Other'].map((name,i)=>[name,{size:[34,25,18,13,7,3][i]}])),
+  languages:Object.fromEntries(['Python','TypeScript','HTML','C#','CSS','Diğer'].map((name,i)=>[name,{size:[34,25,18,13,7,3][i]}])),
   days:Array.from({length:365},(_,i)=>[new Date(Date.UTC(2025,0,i+1)).toISOString().slice(0,10),i%17<3?0:(i*31%7)])
 } : read('data/github.json')
 if(!sample && data.username!==cfg.username) throw Error('Refresh GitHub data for this username')
@@ -22,9 +22,9 @@ days.forEach((d,i)=>{
   else if(i!==days.length-1) run=[]
   if(run.length>best.length) best=run.slice()
 })
-const dates = list=>list.length?[list[0],list.at(-1)].map(i=>days[i][0].slice(5).replace('-','/')).join(' - '):'--'
+const dates = list=>list.length?[list[0],list.at(-1)].map(i=>days[i][0].slice(5).split('-').reverse().join('.')).join(' - '):'--'
 const langs=Object.entries(data.languages).sort((a,b)=>b[1].size-a[1].size)
-if(langs.length>6) langs.push(['Other',{size:langs.splice(5).reduce((n,l)=>n+l[1].size,0)}])
+if(langs.length>6) langs.push(['Diğer',{size:langs.splice(5).reduce((n,l)=>n+l[1].size,0)}])
 const bytes=langs.reduce((n,l)=>n+l[1].size,0)
 let used=0,percent=0
 const shares=langs.map(([name,l])=>{
@@ -39,6 +39,7 @@ const pack=async pipeline=>(await pipeline.png({palette:true,colours:128}).toBuf
 const desk=await pack(sharp('profile/desk.png').resize(1380,552))
 const artNames=['anket-sistemi','url-filter-ai','MevzuatAgent','Python-Data-Science']
 
+const monoExt=fs.readFileSync('node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-ext-600-normal.woff2')
 const extended=fs.readFileSync('node_modules/@fontsource/caveat/files/caveat-latin-ext-700-normal.woff2')
 const handwriting=fs.readFileSync('node_modules/@fontsource/caveat/files/caveat-latin-700-normal.woff2')
 const font=fs.readFileSync('node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-600-normal.woff2')
@@ -86,16 +87,18 @@ for(const [i,name] of artNames.entries()){
    return `<g transform="rotate(-5 ${x+w/2} ${y+w/2})"><g opacity=".35" transform="translate(1.7 1)">${mark}</g>${mark}</g>`
  }
  const title=(n,label)=>txt(38,54,'/'+n,21,accent)+display(100,60,label,45,fg)
- const badge=w=>sample?txt(w-36,54,'Sample data',20,accent,'end'):''
+ const badge=w=>sample?txt(w-36,54,'Örnek veri',20,accent,'end'):''
  async function card(id,w,h,body,alt,url=''){
    const chars=[...body.matchAll(/<text [^>]*>(.*?)<\/text>/g)].map(m=>m[1].replaceAll('&amp;','&').replaceAll('&gt;','>')).join('')
-   const tr=id==='footer'?await subset(extended,'şŞğĞİçöü',{targetFormat:'woff2'}):null
+   const tr=/[şŞğĞİı]/.test(chars)?await subset(extended,'şŞğĞİı',{targetFormat:'woff2'}):null
+   const jbTr=tr?await subset(monoExt,'şŞğĞİı',{targetFormat:'woff2'}):null
    const face=await subset(font,chars,{targetFormat:'woff2'})
    const hand=body.includes('Hand,cursive')?await subset(handwriting,chars,{targetFormat:'woff2'}):null
    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img"><title>${esc(alt)}</title>
 <style>
 ${hand?'@font-face{font-family:Hand;src:url(data:font/woff2;base64,'+hand.toString('base64')+') format(\'woff2\')}':''}
 ${tr?'@font-face{font-family:Hand;unicode-range:U+015F,U+015E,U+011F,U+011E,U+0130;src:url(data:font/woff2;base64,'+tr.toString('base64')+') format(\'woff2\')}':''}
+${jbTr?'@font-face{font-family:JB;unicode-range:U+015F,U+015E,U+011F,U+011E,U+0130;src:url(data:font/woff2;base64,'+jbTr.toString('base64')+') format(\'woff2\')}':''}
 @font-face{font-family:JB;src:url(data:font/woff2;base64,${face.toString('base64')}) format('woff2')}
 text{font-family:JB,monospace}
 g{animation-duration:12s;animation-iteration-count:infinite;transform-box:fill-box;transform-origin:center}
@@ -126,6 +129,14 @@ g[transform]{transform-box:view-box;transform-origin:0 0}
 @keyframes inkline{0%,100%{stroke-dashoffset:110}26%,90%{stroke-dashoffset:0}}
 
 @keyframes scan{0%,100%{transform:translateY(-70px);opacity:0}50%{transform:translateY(70px);opacity:.55}}
+.tool{transition:transform .25s;cursor:pointer}
+.tool:is(:hover,:focus)>rect{fill:${violet[1]}}
+.tool:is(:hover,:focus)>g{animation:none!important;transform:scale(1.18) rotate(-9deg)}
+.tool:is(:hover,:focus)>path{animation:none!important;stroke:${accent}}
+@keyframes cinema{0%,100%{transform:scale(1)}50%{transform:scale(1.095)}}
+@keyframes beam{0%,100%{opacity:0;transform:translateY(-90px)}20%,75%{opacity:.85}90%{transform:translateY(90px);opacity:0}}
+@keyframes petal{0%{opacity:0;transform:translate(0,-15px)}15%,75%{opacity:1}100%{opacity:0;transform:translate(94px,185px) rotate(200deg)}}
+@media(prefers-reduced-motion:reduce){.tool:is(:hover,:focus)>g{transform:none}}
 @media(prefers-reduced-motion:reduce){g,path{animation:none!important}}
 </style>${rect(0,0,w,h,line,24)}${rect(2,2,w-4,h-4,bg,22)}${body}</svg>`
    const valid=XMLValidator.validate(svg)
@@ -148,25 +159,25 @@ g[transform]{transform-box:view-box;transform-origin:0 0}
  const face=`<circle cx="110" cy="110" r="114" fill="${white}"/><clipPath id="portrait"><circle cx="110" cy="110" r="110"/></clipPath><g clip-path="url(#portrait)">${bitmap(portrait.toString('base64'),0,0,220,220)}</g>`
  const hero=cityscape+(dark?`<defs><linearGradient id="shade"><stop stop-color="#0D0B14" stop-opacity=".63"/><stop offset=".8" stop-color="#0D0B14" stop-opacity=".01"/></linearGradient></defs>`+rect(0,0,1280,428,'url(#shade)'):'')+
  `<g transform="translate(46 54)">${face}</g>`+
- txt(308,86,'@'+cfg.username,23,dark?lilac:accent)+display(297,168,cfg.name,91,dark?white:fg)+path("M308 182Q530 168 735 181",dark?lilac:accent,2)+txt(308,219,cfg.role,26,dark?white:fg)+txt(308,265,cfg.location,22,dark?lilac:accent)
+ txt(308,86,'@'+cfg.username,23,dark?lilac:accent)+display(297,168,cfg.name,91,dark?white:fg)+path("M308 182Q530 168 735 181",dark?lilac:accent,2)+txt(308,219,cfg.role,25,dark?white:fg)+txt(308,265,cfg.location,22,dark?lilac:accent)
  await card('header',1280,428,clip(428,hero),cfg.name+' / '+cfg.role+' / '+cfg.location,cfg.links.Portfolio)
 
  let about=rect(2,2,1276,62,violet[0],20)+range(3,i=>rect(33+i*27,25,14,14,violet[i+2],7))+txt(640,41,'abdulkadir  ~  bash',21,muted,'middle')
  const type=(s,n,t)=>`<g style="animation:typing 12s steps(${n},end) ${t-12000}ms infinite">${s}</g>`
  cfg.about.forEach(([msg,date],i)=>{
-   const y=118+i*57,cmd=['focus','education','project','history'][i]
+   const y=118+i*57,cmd=['hedef','okul','proje','geçmiş'][i]
    about+=txt(34,y,'$',24,accent)+type(txt(66,y,cmd,23,accent),cmd.length,i*720)+type(txt(245,y,msg,22),msg.length,i*720+470)+txt(1244,y,date,19,muted,'end')
  })
  about+=txt(34,346,'$',24,accent)+`<g style="animation:window 1.1s steps(1) infinite">${rect(65,326,12,24,accent,1)}</g>`
  await card('about',1280,380,about,cfg.about.map(a=>a[0]).join('. '))
- let toolkit=title('03','Toolkit')
- const groups=[['Network & security',0,1,2,3],['Backend',4,5,6,7],['Data & tooling',8,9,10,15],['Frontend',11,12,13,14]]
+ let toolkit=title('03','Teknolojiler')
+ const groups=[['Ağ ve güvenlik',0,1,2,3],['Sunucu tarafı',4,5,6,7],['Veri ve araçlar',8,9,10,15],['Ön yüz',11,12,13,14]]
  groups.forEach(([label,...ids],j)=>{
    const x=28+j%2*624,y=83+Math.floor(j/2)*195
    toolkit+=rect(x,y,600,177,violet[0],18)+display(x+24,y+40,label,36,fg)
    ids.forEach((id,k)=>{
      const key=cfg.stack[id],cx=x+75+k*150
-     toolkit+=`<g style="animation:hop 3.6s ease-in-out ${-id*.31}s infinite">${logo(key,cx-23,y+70,46,accent)}</g>`+display(cx,y+151,key,28,fg,"middle")+`<path d="M${cx-49} ${y+160}q45 -6 98 -1" fill="none" stroke="${violet[2]}" stroke-width="2.5" stroke-dasharray="110" style="animation:inkline 4s ${-id*.3}s infinite"/>`
+     toolkit+=`<g class="tool" tabindex="0" role="img" aria-label="${esc(key)}">${rect(cx-63,y+52,126,114,"transparent",16)}<g style="animation:hop 3.6s ease-in-out ${-id*.31}s infinite">${logo(key,cx-23,y+70,46,accent)}</g>`+display(cx,y+151,key,28,fg,"middle")+`<path d="M${cx-49} ${y+160}q45 -6 98 -1" fill="none" stroke="${violet[2]}" stroke-width="2.5" stroke-dasharray="110" style="animation:inkline 4s ${-id*.3}s infinite"/></g>`
    })
  })
  await card('stack',1280,484,toolkit,cfg.stack.join(', '))
@@ -174,27 +185,27 @@ g[transform]{transform-box:view-box;transform-origin:0 0}
    const frames=range(11,j=>txt(x,y+40*(j-10),Math.round(v*j/10),25,fg,'end'))
    return `<clipPath id="num${i}"><rect x="${x-125}" y="${y-29}" width="130" height="36"/></clipPath><g clip-path="url(#num${i})"><g style="animation:count 12s steps(10,end) ${i*110-12000}ms infinite">${frames}</g></g>`
  }
- const labels=['Commits','PRs','Issues','Stars','Repos']
+ const labels=['Commit','PR','Konu','Yıldız','Depo']
  let chart=title('04','GitHub')+badge(630)
  stats.forEach((v,i)=>{
    const y=119+i*56,n=318*Math.log1p(v)/Math.log1p(Math.max(1,...stats))
    chart+=txt(36,y,labels[i],23,muted)+rect(165,y-16,318,12,violet[0],6)+anim(rect(165,y-16,n,12,i? violet[3]:accent,6),i*110,'reveal')+counter(v,593,y,i)
  })
- chart+=txt(36,397,'12 months: commits, PRs, issues',18,muted)+txt(594,397,data.followers+' followers',18,accent,'end')
- await card('stats',630,430,chart,(sample?'Sample data. ':'')+labels.map((l,i)=>l+' '+stats[i]).join(', '))
- let grid=title('05','Languages')+badge(630)
+ chart+=txt(36,397,'Son 12 ay: commit, PR, konu',18,muted)+txt(594,397,data.followers+' takipçi',18,accent,'end')
+ await card('stats',630,430,chart,(sample?'Örnek veri. ':'')+labels.map((l,i)=>l+' '+stats[i]).join(', '))
+ let grid=title('05','Diller')+badge(630)
  grid+=`<circle cx="166" cy="235" r="106" fill="none" stroke="${violet[0]}" stroke-width="36"/>`
- if(shares.length)grid+=txt(166,235,shares[0].count+'%',44,fg,'middle')+txt(166,268,shares[0].name,Math.min(21,242/shares[0].name.length),accent,'middle')
+ if(shares.length)grid+=txt(166,235,'%'+shares[0].count,44,fg,'middle')+txt(166,268,shares[0].name,Math.min(21,242/shares[0].name.length),accent,'middle')
  shares.forEach(({name,count},i)=>{
    const y=135+i*43
    const arc=Math.max(0,count-.65)
    if(arc)grid+=anim(`<circle cx="166" cy="235" r="106" fill="none" stroke="${colors[i]}" stroke-width="36" pathLength="100" stroke-dasharray="${arc} ${100-arc}" transform="rotate(${(shares[i].end-count)*3.6-90} 166 235)"/>`,i*200,'pop')
-   grid+=rect(318,y-15,15,15,colors[i])+txt(345,y,name,Math.min(21,299/name.length))+txt(596,y,count+'%',21,muted,'end')
+   grid+=rect(318,y-15,15,15,colors[i])+txt(345,y,name,Math.min(21,299/name.length))+txt(596,y,'%'+count,21,muted,'end')
  })
- grid+=txt(38,399,'Share of public code by bytes',19,muted)
- await card('languages',630,430,grid,(sample?'Sample data. ':'')+shares.map(l=>l.name+' '+l.count+'%').join(', '))
+ grid+=txt(38,399,'Açık depolarda bayt bazında dağılım',19,muted)
+ await card('languages',630,430,grid,(sample?'Örnek veri. ':'')+shares.map(l=>l.name+' %'+l.count).join(', '))
  const total=days.reduce((a,d)=>a+d[1],0)
- let streak=title('06','Contributions')+badge(1280)
+ let streak=title('06','Katkılarım')+badge(1280)
  const offset=new Date(days[0][0]).getUTCDay()
  const route=[[0,3]], visits=new Map()
  const cols=Math.ceil((days.length+offset)/7)
@@ -221,7 +232,7 @@ g[transform]{transform-box:view-box;transform-origin:0 0}
  days.forEach(([date,n],i)=>{
    const col=Math.floor((i+offset)/7), x=39+col*16,y=131+(i+offset)%7*16
    if(date.endsWith('-01')&&col-last>=3&&col<50){
-     streak+=txt(x,111,new Date(date).toLocaleString('en-US',{month:'short',timeZone:'UTC'}),18,muted)
+     streak+=txt(x,111,new Date(date).toLocaleString('tr-TR',{month:'short',timeZone:'UTC'}),18,muted)
      last=col
    }
    const fill=best.includes(i)?fg:violet[n?Math.min(4,Math.ceil(Math.log2(n+1))):0]
@@ -235,21 +246,21 @@ g[transform]{transform-box:view-box;transform-origin:0 0}
      rect(-3,-3,19,19,fg,6)+rect(6,1,4,4,bg,2)+rect(6,8,4,4,bg,2)
    return `<g style="opacity:0;animation:appear ${duration}s linear ${delay}s infinite"><g style="animation:slither ${duration}s linear ${delay}s infinite">${segment}</g></g>`
  })
- streak+=txt(39,295,days[0][0]+'  /  '+days.at(-1)[0],21,muted)+rect(642,278,16,16,fg)+txt(672,294,'Longest streak',21,muted)
- ;[['Total',total,'contributions'],['Current',run.length,dates(run)],['Longest',best.length,dates(best)]].forEach(([s,v,d],i)=>{
+ streak+=txt(39,295,days[0][0]+'  /  '+days.at(-1)[0],21,muted)+rect(642,278,16,16,fg)+txt(672,294,'En uzun seri',21,muted)
+ ;[['Toplam',total,'katkı'],['Güncel',run.length,dates(run)],['Rekor',best.length,dates(best)]].forEach(([s,v,d],i)=>{
    const y=109+78*i
-   streak+=txt(931,y,s,23)+txt(1236,y,v+(i===0?'':v===1?' day':' days'),24,accent,'end')+txt(1236,y+28,d,19,muted,'end')
+   streak+=txt(931,y,s,23)+txt(1236,y,v+(i===0?'':' gün'),24,accent,'end')+txt(1236,y+28,d,19,muted,'end')
  })
- await card('streak',1280,338,streak,(sample?'Sample data. ':'')+total+' contributions, current streak '+run.length+' days, longest '+best.length+' days')
- await card('projects',1280,94,display(35,64,'Selected projects',49,fg)+path('M470 50H1236',violet[2],2),'Selected projects')
+ await card('streak',1280,338,streak,(sample?'Örnek veri. ':'')+total+' katkı, güncel seri '+run.length+' gün, en uzun seri '+best.length+' gün')
+ await card('projects',1280,94,display(35,64,'Seçili projeler',49,fg)+path('M470 50H1236',violet[2],2),'Seçili projeler')
  function illustration(name){
    const art=covers[name]||city
    let fx=''
-   if(name==='anket-sistemi')fx=range(3,i=>anim(rect(310-i*22,122+i*52,60,5,'#fff1d9',0),i*620,'pulse'))
-   if(name==='url-filter-ai')fx=anim(rect(228,163,172,3,lilac),0,'scan')
-   if(name==='MevzuatAgent')fx=range(6,i=>anim(rect(60+i*67,26+i*33,6,5,lilac,1),i*850,'drift'))
-   if(name==='Python-Data-Science')fx=anim(path('M254 128V243',lilac,2),0,'cloud')
-   return '<clipPath id="cover"><rect x="15" y="15" width="600" height="328" rx="16"/></clipPath><g clip-path="url(#cover)">'+bitmap(art,15,-12,600,398)+fx+'</g>'
+   if(name==='anket-sistemi')fx=range(4,i=>`<g style="animation:reveal 4s ${-i*.55}s infinite">${path(`M${310-i*25} ${110+i*57}l95 10`, '#E4D8FF',6)}</g>`)
+   if(name==='url-filter-ai')fx=`<g style="animation:beam 3s linear infinite">${rect(216,154,196,5,white,3)}</g>`
+   if(name==='MevzuatAgent')fx=range(12,i=>`<g style="animation:petal 4s ease-in ${-i*.33}s infinite">${rect(22+i*39,24+i*47%130,12,7,"#ffd5fa",5)}</g>`)
+   if(name==='Python-Data-Science')fx=`<g style="animation:cloud 2s ease-in-out infinite">${rect(258,128,4,122,"#E4D8FF",2)}</g>`
+   return '<clipPath id="cover"><rect x="15" y="15" width="600" height="328" rx="16"/></clipPath><g clip-path="url(#cover)">'+'<g style="animation:cinema 9s ease-in-out infinite">'+bitmap(art,15,-12,600,398)+fx+'</g>'+'</g>'
  }
  for(const [i,[name,description,language,...tags]] of cfg.projects.entries()){
    const lines=['']
@@ -270,7 +281,7 @@ g[transform]{transform-box:view-box;transform-origin:0 0}
    await card('project-'+i,630,593,p,name+' / '+description,cfg.links.GitHub+'/'+name)
  }
  for(const [key,url] of Object.entries(cfg.links)){
-   await card(key.toLowerCase(),300,98,logo(key,40,29,40,accent)+display(98,63,key,39,fg),key,url)
+   await card(key.toLowerCase(),300,98,logo(key,40,29,40,accent)+display(98,63,({Portfolio:'Portföy',Email:'E-posta'}[key]||key),39,fg),({Portfolio:'Portföy',Email:'E-posta'}[key]||key),url)
  }
  const ink='#211331'
 
@@ -314,13 +325,40 @@ function layout(theme){
  return rows.map(row=>'<p align="center">\n'+row.map(({id,alt,url,width})=>{
    const src=out+id+'-'
    const img=`<img width="${width}%" src="${src}${theme||'light'}.svg" alt="${esc(alt)}">`
+   if(theme&&id==="stack")return `<object type="image/svg+xml" data="${src}${theme}.svg" aria-label="Teknolojiler">${img}</object>`
+   if(theme&&url)return `<a data-size="${width}" style="flex-basis: auto;width:var(--w,${width}%)" href="${esc(url)}">${img}</a>`
    const tag=theme?img:`<picture><source media="(prefers-color-scheme: dark)" srcset="${src}dark.svg">${img}</picture>`
    return url?`<a href="${esc(url)}">${tag}</a>`:tag
  }).join('\n')+'\n</p>').join('\n\n')
 }
-fs.writeFileSync('README.md',layout()+'\n')
+const readme=layout().replace('</p>',`</p>\n\n<p align="center"><a href="${cfg.pages}">Etkileşimli profili aç ↗</a></p>`)
+fs.writeFileSync('README.md',readme+'\n')
 fs.mkdirSync('profile/data',{recursive:true})
-fs.writeFileSync('profile/data/preview.html',`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><base href="../../"><title>Abdulkadir Kuvetli | Lavender Night</title>
-<style>body{margin:0;font:16px monospace}section{padding:24px 8px}p{max-width:830px;margin:0 auto 12px;font-size:12px}img{vertical-align:top}a{text-decoration:none}#dark{background:#0d1117;color:white}h2{text-align:center}</style>
-${['dark','light'].map(t=>'<section id="'+t+'"><h2>'+(t==='dark'?'Lavender Night':'Lavender Day')+' · '+t+'</h2>'+layout(t)+'</section>').join('')}`)
-console.log(cards.length*2+' SVGs validated. '+(sample?'Sample data':'GitHub data'))
+const html=`<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><base href="../../"><title>${esc(cfg.name)} | Etkileşimli profil</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d0b14;color:#e4d8ff;font:16px system-ui}body.light{background:#faf8ff;color:#321c58}
+main,nav{max-width:880px;margin:auto;padding:0 14px}nav{display:flex;align-items:center;justify-content:space-between;padding-block:16px}button{background:transparent;color:inherit;border:1px solid #9878c6;border-radius:18px;padding:7px 14px;cursor:pointer;font:inherit}
+p{display:flex;align-items:start;gap:1.4%;justify-content:center;margin:0 auto 14px}a{color:inherit;display:block;transition:transform .25s,filter .25s;border-radius:15px;min-width:0}a img{width:100%}img,object{display:block;max-width:100%;height:auto}object{width:100%;aspect-ratio:1280/484}
+a:is(:hover,:focus-visible,:active){transform:translateY(-6px) scale(1.025);filter:drop-shadow(0 9px 10px #916ad65c) brightness(1.09);z-index:1}
+a:focus-visible,button:focus-visible{outline:3px solid #ab83ff}
+@media(max-width:600px){p{flex-wrap:wrap;gap:8px}a[data-size="49"],img[width="49%"]{width:100%!important}a[data-size="23"]{width:47%!important}nav{font-size:14px}}
+@media(prefers-reduced-motion:reduce){a:is(:hover,:focus-visible,:active){transform:none;transition:none}}
+</style>
+<nav><a href="${cfg.links.GitHub}">@${cfg.username}</a><button type="button">Tema değiştir</button></nav>
+<main>${['dark','light'].map(t=>`<section id="${t}">${layout(t)}</section>`).join('')}</main>
+<script>
+const button=document.querySelector('button')
+function show(light){
+ document.body.classList.toggle('light',light)
+ document.getElementById('light').hidden=!light
+ document.getElementById('dark').hidden=light
+ button.textContent=light?'Koyu tema':'Açık tema'
+}
+show(matchMedia('(prefers-color-scheme: light)').matches)
+button.onclick=()=>show(!document.body.classList.contains('light'))
+</script></html>`
+fs.writeFileSync('profile/data/preview.html',html)
+fs.mkdirSync('profile/data/site',{recursive:true})
+fs.writeFileSync('profile/data/site/index.html',html.replace('<base href="../../">',''))
+fs.cpSync('profile/cards','profile/data/site/profile/cards',{recursive:true})
+console.log(cards.length*2+' SVGs validated. '+(sample?'Örnek veri':'GitHub data'))
