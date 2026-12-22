@@ -26,7 +26,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img width="100%" src="profile/cards/about-light.svg" alt="contact@kuvetliabdulkadir.com Bursa Uludağ Üniversitesinde YBS okuyorum. 14 herkese açık proje, 5 saniyede bir değişir. Ağ trafiğini analiz edip güvenli web uygulamaları geliştiriyorum."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img width="100%" src="profile/cards/about-light.svg" alt="contact@kuvetliabdulkadir.com Bursa Uludağ Üniversitesinde YBS okuyorum. 13 herkese açık proje, 5 saniyede bir değişir. Ağ trafiğini analiz edip güvenli web uygulamaları geliştiriyorum."></picture>
 </p>
 
 <p align="center">
@@ -34,12 +34,12 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img width="49%" src="profile/cards/stats-light.svg" alt="Commit 1349, PR 1, Konu 0, Yıldız 1, Depo 15"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img width="49%" src="profile/cards/languages-light.svg" alt="TypeScript %58, Python %13, HTML %9, Jupyter Notebook %6, C# %5, Diğer %9"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img width="49%" src="profile/cards/stats-light.svg" alt="Commit 400, PR 1, Konu 0, Yıldız 1, Depo 14"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img width="49%" src="profile/cards/languages-light.svg" alt="Python %33, HTML %17, Jupyter Notebook %15, C# %12, TypeScript %8, Diğer %15"></picture>
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img width="100%" src="profile/cards/streak-light.svg" alt="1603 katkı, güncel seri 6 gün, en uzun seri 12 gün"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img width="100%" src="profile/cards/streak-light.svg" alt="2182 katkı, güncel seri 7 gün, en uzun seri 12 gün"></picture>
 </p>
 
 <p align="center">
