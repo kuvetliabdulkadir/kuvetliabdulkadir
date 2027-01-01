@@ -39,7 +39,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img width="100%" src="profile/cards/streak-light.svg" alt="2039 katkı, güncel seri 3 gün, en uzun seri 12 gün"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img width="100%" src="profile/cards/streak-light.svg" alt="2046 katkı, güncel seri 4 gün, en uzun seri 12 gün"></picture>
 </p>
 
 <p align="center">
